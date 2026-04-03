@@ -43,10 +43,12 @@ sudo gitlab-ctl status
 ![Cкриншот 1](screenshot/screen01.png)
 
 Скопировал временный пароль администратора GitLab из файла /etc/gitlab/initial_root_password. В браузере на локальной ОС открыл сайт GitLab http://158.160.251.133/ и вошел как пользователь root:
+
 ![Cкриншот 2](screenshot/screen02.png)
 
 2. Создал в веб-интерфейсе GitLab новый проект и пустой репозиторий в нём с параметрами:
 имя=sergeev_project, URL=http://158.160.251.133/ не менял, пользователь=root, Public, без README.md:
+
 ![Cкриншот 3](screenshot/screen03.png)
 
 3. В консоли ВМ выполнил регистрацию раннера для своего проекта:
@@ -60,7 +62,7 @@ sudo docker run -ti --rm --name gitlab-runner \
 
 Ввел входные параметры:
 URL GitLab=http://158.160.251.133/,
-токен регистрации=GR13489416vbhNu2NeoJWmsKxg86y
+токен регистрации=GR13489416vbhNu2NeoJWmsKxg86y,
 имя=по умолчанию,
 тег=sergeev_tag,
 note=for testing,
@@ -82,7 +84,9 @@ sudo docker ps -a
 ```
  
 Cкриншоты с настройками раннера в проекте:
+
 ![Cкриншот 4](screenshot/screen04.png)
+
 ![Cкриншот 5](screenshot/screen05.png)
 
 
@@ -118,10 +122,15 @@ git commit -m "add .gitlab-ci.yml"
 git push sergeev_origin
 ```
 ![Cкриншот 8](screenshot/screen08.png)
+
 ![Cкриншот 9](screenshot/screen09.png)
+
 ![Cкриншот 10](screenshot/screen10.png)
+
 ![Cкриншот 11](screenshot/screen11.png)
+
 ![Cкриншот 12](screenshot/screen12.png)
+
 ![Cкриншот 13](screenshot/screen13.png)
 
 Для проверки работы механизма изменил в локальном репозитории файл .gitlab-ci.yml (добавил задачу test_job_2) и повторно запушил файл .gitlab-ci.yml в GitLab.
